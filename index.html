@@ -1,294 +1,103 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catálogo Unificado | VitraHouse y Muebles Zacapa</title><style>
-:root{font-family:Inter,system-ui,Arial,sans-serif;color:#1f2937;background:#f4f6f8}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(115deg,#173b47,#283b39 50%,#54331e);color:white;padding:28px max(22px,calc((100vw - 1250px)/2))}header h1{margin:0;font-size:clamp(25px,4vw,40px)}header p{opacity:.9}main{max-width:1250px;margin:0 auto;padding:24px 16px}nav,.toolbar,.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button,.btn{border:0;background:#e7ebef;color:#24313a;padding:11px 15px;border-radius:12px;cursor:pointer;font-weight:700;text-decoration:none}button.active,.primary{background:#174c5a;color:white}button:hover,.btn:hover{filter:brightness(.95)}.uploadbar{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#eaf5f3;border:1px solid #b9d8d2;border-radius:14px;padding:14px 18px;margin:16px 0;flex-wrap:wrap}.uploadbar p{margin:4px 0;color:#4b6261}.filepreview{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin:12px 0}.filepreview img{width:100%;height:90px;object-fit:cover;border-radius:9px}.filepreview small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}input,select{padding:11px;border:1px solid #cbd5e1;border-radius:10px;max-width:100%}.toolbar{margin:20px 0}.toolbar input{flex:1;min-width:180px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 3px 14px #0001}.card img{width:100%;height:205px;object-fit:cover;cursor:zoom-in}.card .details{padding:13px}.card small{color:#667085}.card h3{margin:5px 0;font-size:16px}.pill{display:inline-block;background:#eaf4f3;border-radius:50px;padding:4px 8px;font-size:11px;color:#164a4e}.panel{background:white;border-radius:16px;padding:20px;margin:20px 0;box-shadow:0 2px 15px #0001}.hidden{display:none!important}.notice{background:#fff6e4;border-left:4px solid #c58927;padding:13px;border-radius:6px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.formgrid label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}.formgrid input,.formgrid select{width:100%}.iframe{width:100%;height:75vh;border:1px solid #d7dfe5;border-radius:12px;background:white}.empty{padding:45px;text-align:center;color:#667085}dialog{border:0;border-radius:15px;max-width:min(95vw,900px);padding:12px}dialog img{max-width:100%;max-height:80vh;object-fit:contain}dialog::backdrop{background:#000b}.footer{text-align:center;color:#667085;padding:25px}.counter{margin:12px 0;color:#667085}#status{font-size:13px;color:#2b6953} @media(max-width:600px){.card img{height:165px}}
-.orderbar{position:sticky;bottom:0;z-index:8;background:#fff;border-top:1px solid #cbd5e1;box-shadow:0 -4px 18px #0002;padding:12px max(16px,calc((100vw - 1250px)/2));display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}.orderbar button,.order-send{background:#167447;color:white}.orderpanel{max-width:650px;width:94vw;max-height:88vh;overflow:auto;padding:22px}.orderpanel label{display:block;font-weight:650;margin:12px 0 5px}.orderpanel input,.orderpanel textarea,.orderpanel select{width:100%;max-width:100%}.orderpanel textarea{min-height:85px}.orderline{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e5e7eb}.orderline span{flex:1}.orderline button{padding:6px 9px}.add-order{background:#e3f3e8;color:#135b30;margin-top:9px;width:100%}.quote-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#eaf6f1;border:1px solid #b7dacb;padding:14px 18px;border-radius:13px;margin:14px 0}.quote-banner p{margin:5px 0 0;color:#375e50}.quote-banner button{background:#167447;color:#fff}</style><script>document.documentElement.classList.add(new URLSearchParams(location.search).get('vista')==='cliente'?'customer-view':'admin-view')</script><style>.admin-view #quoteBanner,.admin-view #orderbar,.admin-view #orderDialog,.admin-view .add-order{display:none!important}</style><style>.customer-view [data-tab="config"],.customer-view #config,.customer-view .uploadbar,.customer-view #shareCatalog,.customer-view #shareStatus,.customer-view [data-delete],.customer-view .admin-only{display:none!important}
-.prodform textarea{width:100%;min-height:90px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
-.prodform .wide{grid-column:1/-1}.req{color:#b42318}
-.price{font-size:17px;font-weight:800;color:#174c5a;margin:6px 0 2px}
-.avail{display:inline-block;font-size:11px;font-weight:700;border-radius:50px;padding:3px 8px;margin-left:4px;background:#e3f3e8;color:#135b30}
-.avail.pedido{background:#fff1d6;color:#8a5a00}.avail.agotado{background:#fde4e2;color:#a3261b}
-.card .desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#475467;font-size:13px;margin:6px 0 0}
-.badge-new{position:absolute;top:10px;left:10px;background:#167447;color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:50px}
-.card{position:relative}.photos-n{position:absolute;top:10px;right:10px;background:#000a;color:#fff;font-size:11px;padding:3px 8px;border-radius:50px}
-#preview{width:min(95vw,920px)}#preview .pv{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
-#preview .pv img#large{width:100%;max-height:70vh;object-fit:contain;border-radius:10px;background:#f4f6f8}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:62px;height:62px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.6;border:2px solid transparent}.thumbs img.on{opacity:1;border-color:#174c5a}
-.specs{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}.specs td{padding:7px 4px;border-bottom:1px solid #e5e7eb;vertical-align:top}.specs td:first-child{color:#667085;width:38%}
-#pvInfo h2{margin:4px 0 6px}#pvInfo p{color:#475467;white-space:pre-line}
-.edit-btn{background:#fff4d6;color:#7a5200;margin-top:6px;width:100%}.curphotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:10px 0}.curphotos div{position:relative;border:2px solid #e5e7eb;border-radius:10px;overflow:hidden;background:#fff}.curphotos div.main{border-color:#174c5a}.curphotos img{width:100%;height:90px;object-fit:cover;display:block}.curphotos .ph-act{display:flex;gap:4px;padding:4px}.curphotos .ph-act button{flex:1;padding:5px;font-size:11px;border-radius:7px}.curphotos .tag{position:absolute;top:5px;left:5px;background:#174c5a;color:#fff;font-size:10px;padding:2px 6px;border-radius:50px}.editing-banner{background:#fff4d6;border:1px solid #f0d48a;border-radius:10px;padding:10px 14px;margin:0 0 12px}.pubbox.cloud-ok{background:#e9f7ef;border-color:#b7dfc6}.cloud-login{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.cloud-login input{flex:1;min-width:180px}.pubbox{background:#eef4ff;border:1px solid #c7d7fe;border-radius:12px;padding:14px 16px;margin:16px 0}
-@media(max-width:700px){#preview .pv{grid-template-columns:1fr}}</style></head><body><header><h1>Catálogo Unificado</h1><p>VitraHouse · Ventanas, puertas y vidrio &nbsp; | &nbsp; Muebles Zacapa · Muebles y carpintería</p></header><main><nav><button class="active" data-tab="muebles" id="tabMuebles">Muebles Zacapa (45)</button><button data-tab="vitra" id="tabVitra">VitraHouse (20)</button><button data-tab="agregados" id="tabNuevos" class="hidden">✨ Nuevos productos (0)</button><button data-tab="config">⚙ Configuración</button><button class="primary" id="shareCatalog" type="button">↗ Compartir catálogo</button></nav><div class="uploadbar"><div><strong>🛋️ ¿Tienes un producto nuevo?</strong><p>Créalo con sus fotos, precio, medidas, material y descripción para Muebles Zacapa o VitraHouse.</p></div><button class="primary" id="quickUpload" type="button">＋ Crear producto</button></div>
-<div class="quote-banner" id="quoteBanner"><div><strong>¿Te interesa algún producto?</strong><p>Selecciona las fotografías y envíanos tu solicitud de cotización por WhatsApp.</p></div><button type="button" id="quoteShortcut" class="primary">📋 Solicitar cotización</button></div>
-<section id="muebles" class="view"><div class="toolbar"><input id="search" placeholder="Buscar muebles por categoría o nombre"><select id="category"><option value="">Todas las categorías</option></select></div><div class="counter" id="count"></div><div class="grid" id="mueblesGrid"></div></section>
-<section id="vitra" class="view hidden"><div class="toolbar"><input id="vSearch" placeholder="Buscar trabajos de VitraHouse"><select id="vCategory"><option value="">Todas las categorías</option></select></div><div class="counter" id="vCount"></div><div class="grid" id="vitraGrid"></div></section>
-<section id="agregados" class="view hidden"><div class="toolbar"><input id="extraSearch" placeholder="Buscar nuevas imágenes"><select id="extraBrand"><option value="">Ambas marcas</option><option>VitraHouse</option><option>Muebles Zacapa</option></select></div><div class="counter" id="extraCount"></div><div class="grid" id="extrasGrid"></div></section>
-<section id="config" class="view hidden"><div class="panel"><h2 id="formTitle">＋ Crear producto</h2><p id="formHint">Completa la información del producto y agrega sus fotografías. La primera foto será la principal.</p><div id="cloudBox" class="pubbox hidden"></div><div id="editingBanner" class="editing-banner hidden"></div>
-<div class="formgrid prodform">
-<label>Empresa <select id="brand"><option>Muebles Zacapa</option><option>VitraHouse</option></select></label>
-<label>Nombre del producto <span class="req">*</span><input id="title" placeholder="Ej. Comedor 6 sillas en caoba"></label>
-<label>Categoría<input id="cat" list="catList" placeholder="Ej. Comedores y mesas"><datalist id="catList"></datalist></label>
-<label>Precio (L) — opcional<input id="price" type="number" min="0" step="0.01" placeholder="Ej. 18500"></label>
-<label>Medidas<input id="size" placeholder="Ej. 1.80 × 0.90 m, alto 0.76 m"></label>
-<label>Material / acabado<input id="material" placeholder="Ej. Caoba, laca mate"></label>
-<label>Color<input id="color" placeholder="Ej. Nogal oscuro"></label>
-<label>Disponibilidad<select id="avail"><option>Disponible</option><option>Sobre pedido</option><option>Agotado</option></select></label>
-<label class="wide">Descripción<textarea id="desc" placeholder="Detalles, usos, tiempo de entrega, garantía, instalación…"></textarea></label>
-<div class="wide hidden" id="curPhotosWrap"><strong style="font-size:13px">Fotos actuales</strong><div id="curPhotos" class="curphotos"></div></div><label class="wide"><span id="photosLabel">Fotografías del producto <span class="req">*</span> (puedes elegir varias)</span><input id="photos" type="file" accept="image/*" multiple></label>
-</div><div id="fileCount" class="counter">No hay imágenes seleccionadas.</div><div id="filePreview" class="filepreview"></div>
-<p class="actions"><button class="primary" id="save">💾 Guardar producto</button><button id="resetForm" type="button">Limpiar formulario</button><button id="cancelEdit" type="button" class="hidden">✕ Cancelar edición</button></p><p id="status" aria-live="polite"></p>
-<div class="pubbox" id="pubBox"><strong>🌐 Publicar para los clientes</strong><p style="margin:6px 0 10px">Los productos que creas se guardan primero en este navegador. Para que aparezcan en el enlace de los clientes, descarga el catálogo actualizado y súbelo a GitHub reemplazando <code>index.html</code>.</p><p class="actions"><button class="primary" id="publish" type="button">⬇ Descargar catálogo actualizado</button><label class="btn hidden" id="pickSourceWrap">Seleccionar index.html actual <input id="pickSource" type="file" accept=".html,text/html" hidden></label></p><p id="pubStatus" aria-live="polite"></p></div>
-<p class="actions" id="localActions"><button id="export">Exportar respaldo JSON</button><label class="btn">Importar JSON <input id="import" type="file" accept="application/json,.json" hidden></label><button id="clear">Eliminar productos creados en este navegador</button></p>
+<!doctype html>
+<html lang="es-HN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muebles Zacapa y Vitra House · Catálogo oficial · Representaciones e Inversiones Tinoco</title>
+<meta name="description" content="Catálogo oficial de Muebles Zacapa y Vitra House: muebles a la medida, ventanas y puertas de PVC y vidrio en Honduras. Cotice por WhatsApp.">
+<link rel="canonical" href="https://inversionestinoco.com/">
+<meta name="theme-color" content="#0b2545">
+<link rel="icon" href="/recursos/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/recursos/img/favicon-180.png">
+<link rel="preload" href="/recursos/fuentes/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/recursos/fuentes/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/recursos/estilos.css?v=3b958c6f7618">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_HN">
+<meta property="og:site_name" content="Representaciones e Inversiones Tinoco">
+<meta property="og:title" content="Muebles Zacapa y Vitra House · Catálogo oficial · Representaciones e Inversiones Tinoco">
+<meta property="og:description" content="Catálogo oficial de Muebles Zacapa y Vitra House: muebles a la medida, ventanas y puertas de PVC y vidrio en Honduras. Cotice por WhatsApp.">
+<meta property="og:url" content="https://inversionestinoco.com/">
+<meta property="og:image" content="https://inversionestinoco.com/recursos/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://inversionestinoco.com/#grupo","name":"Representaciones e Inversiones Tinoco S. de R. L.","alternateName":"Representaciones e Inversiones Tinoco","url":"https://inversionestinoco.com/","logo":"https://inversionestinoco.com/recursos/img/logo-tinoco.jpg","email":"yassertt@hotmail.com","telephone":"+50488259297","sameAs":[],"subOrganization":[{"@type":"Organization","name":"Muebles Zacapa","url":"https://inversionestinoco.com/muebles-zacapa/"},{"@type":"Organization","name":"Vitra House","url":"https://inversionestinoco.com/vitra-house/"},{"@type":"Organization","name":"Farmacias de Occidente","url":"https://inversionestinoco.com/farmacias-de-occidente/"},{"@type":"OnlineStore","name":"All Supplier HN","url":"https://inversionestinoco.com/all-supplier-hn/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Representaciones e Inversiones Tinoco","url":"https://inversionestinoco.com/","inLanguage":"es-HN","publisher":{"@id":"https://inversionestinoco.com/#grupo"}}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a><header class="top"><div class="wrap">
+  <a class="marca" href="/"><img src="/recursos/img/logo-rt.jpg" alt="Representaciones e Inversiones Tinoco" width="80" height="44"><span>REPRESENTACIONES E INVERSIONES TINOCO<small>Grupo de empresas</small></span></a>
+  <nav class="menu" aria-label="Principal"><a href="/#empresas">Empresas</a><a href="/muebles-zacapa/">Muebles</a><a href="/vitra-house/">Ventanas</a><a href="/farmacias-de-occidente/">Farmacias</a><a href="/all-supplier-hn/">Tienda</a><a href="/nosotros/">Nosotros</a><a href="#contacto">Contacto</a></nav>
+  <a class="cta" href="/cotizacion/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h10a2 2 0 0 1 2 2v14l-3-2-2 2-2-2-2 2-2-2-3 2V6a2 2 0 0 1 2-2Zm1 4v2h8V8H8Zm0 4v2h6v-2H8Z"/></svg>Mi cotización <b data-cot-n>0</b></a>
+</div></header>
+<main id="contenido">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">Representaciones e Inversiones Tinoco</div>
+    <h1>Muebles y ventanas <em>a la medida</em> para su hogar y su negocio.</h1>
+    <p>Catálogo oficial de <b>Muebles Zacapa</b> y <b>Vitra House</b>, empresas del grupo Representaciones e Inversiones Tinoco. Elija sus productos y pida su cotización por WhatsApp.</p>
+    <div class="acciones"><a class="cta" href="/muebles-zacapa/">Ver muebles</a><a class="cta" href="/vitra-house/">Ver ventanas y vidrio</a><a class="btn2" href="https://wa.me/50488259297?text=Hola%2C%20quisiera%20informaci%C3%B3n." rel="noopener">Hablar por WhatsApp</a></div>
+  </div>
+  <div class="mosaico">
+    <img class="m1" src="/recursos/img/portada-m11.jpg" alt="Trabajo de Muebles Zacapa" width="480" height="600" fetchpriority="high">
+    <img class="m2" src="/recursos/img/portada-v3.jpg" alt="Trabajo de Vitra House" width="360" height="600">
+    <img class="m3" src="/recursos/img/portada-m22.jpg" alt="Mueble de Muebles Zacapa" width="360" height="300" loading="lazy">
+    <div class="sello"><picture><source srcset="/recursos/img/logo-tinoco.webp" type="image/webp"><img src="/recursos/img/logo-tinoco.jpg" alt="Logo de Representaciones e Inversiones Tinoco S. de R. L." width="150" height="100"></picture><span>Trabajos reales<br>hechos en Honduras</span></div>
+  </div>
 </div></section>
-<p id="shareStatus" class="notice hidden" aria-live="polite"></p><div class="footer">Catálogo conjunto · <a href="https://ventasallsupplierhn-png.github.io/MueblesZacapa/" target="_blank">Muebles Zacapa</a> · <a href="https://ventasallsupplierhn-png.github.io/VitraHouse-Catalogo-final/" target="_blank">VitraHouse</a></div></main><dialog id="preview"><button id="close" style="float:right">Cerrar ×</button><div class="pv"><div><img id="large" alt="Vista ampliada"><div class="thumbs" id="thumbs"></div></div><div id="pvInfo"></div></div></dialog>
-<script>const BASE=[];
-// ===== Inicialización: variables principales =====
-const VITRA_FB=[];
-const PUBLISHED=/*PUB*/[]/*PUB*/;
-const PUBLIC_URL='https://ventasallsupplierhn-png.github.io/Catalogo-unificado./';
-// ===== Nube (Supabase) — pegar aquí la URL del proyecto y la clave publicable (es pública por diseño) =====
-const SUPABASE_URL='https://swjccmziyjtshqeqntlq.supabase.co';
-const SUPABASE_KEY='sb_publishable_XOZ38hBxCZC4bUiktw9fqA_tm28UqOP';
-const SB_BUCKET='catalogo';const SESSION_KEY='catalogo_sb_session';
-const cloudOn=!!(SUPABASE_URL&&SUPABASE_KEY);
-const ORDER_PHONES={'Muebles Zacapa':'50488259297','VitraHouse':'50488259297'};
-const clientMode=new URLSearchParams(location.search).get('vista')==='cliente';
-let cloudRows=[];let cloudError='';let session=null;let localItems=[];let extras=[];let baseView=BASE.slice();let edits={};let editingId=null;let editImages=[];let db;let orderItems=[];let sourceHTML=null;
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const imgsOf=x=>Array.isArray(x.images)&&x.images.length?x.images:(x.image?[x.image]:[]);
-const money=n=>'L '+Number(n).toLocaleString('es-HN',{minimumFractionDigits:2,maximumFractionDigits:2});
-const allItems=()=>[...extras,...baseView];
+<div class="wrap"><h2 class="oculto">Nuestras empresas</h2><div class="empresas" id="empresas"><a class="emp" style="--c:#6b3f21" href="/muebles-zacapa/"><img class="foto" src="/recursos/img/portada-m22.jpg" alt="Trabajo de Muebles Zacapa" width="400" height="300" loading="lazy"><div class="t"><h3>Muebles Zacapa</h3><p>Muebles y carpintería fina en madera.</p><span class="ver">Ver catálogo</span></div></a><a class="emp" style="--c:#0d6fb0" href="/vitra-house/"><img class="foto" src="/recursos/img/vitra-promo.jpg" alt="Afiche de Vitra House: ventanas y puertas en PVC y aluminio" width="400" height="300" loading="lazy" style="object-position:center top"><div class="t"><h3>Vitra House</h3><p>Ventanas, puertas y vidrio en PVC y aluminio.</p><span class="ver">Ver catálogo</span></div></a><a class="emp" style="--c:#c8161d" href="/farmacias-de-occidente/"><img class="foto logo" src="/recursos/img/logo-farmacias.jpg" alt="Farmacias de Occidente" width="400" height="300" loading="lazy"><div class="t"><h3>Farmacias de Occidente</h3><p>Medicamentos, cuidado personal y atención cercana en Copán.</p><span class="ver">Ver sucursales</span></div></a><a class="emp" style="--c:#d6311f" href="/all-supplier-hn/"><img class="foto logo" src="/recursos/img/logo-allsupplier.jpg" alt="All Supplier HN" width="400" height="300" loading="lazy"><div class="t"><h3>All Supplier HN</h3><p>Tienda en línea de productos traídos del exterior: calzado, ropa casual, herramientas y artículos deportivos, con envío a toda Honduras.</p><span class="ver">Ver productos</span></div></a></div></div>
 
-// Vista de clientes: se eliminan las herramientas de administración
-if(clientMode){
- document.querySelectorAll('[data-tab="config"],#config,.uploadbar,#shareCatalog,#shareStatus').forEach(el=>el.remove());
- document.title='Catálogo | Muebles Zacapa y VitraHouse';
-}
+<section><div class="wrap">
+  <div class="kicker osc">Catálogo</div><h2>Trabajos y productos</h2>
+  <p class="sub">Muebles y ventanas fabricados a la medida. Agregue lo que le interesa a su cotización y envíela por WhatsApp en un solo mensaje.</p>
+  <div class="grid"><article class="card" data-cat="Puertas" style="--c:#6b3f21">
+  <a class="im" href="/muebles-zacapa/puerta-principal-doble-hoja-cedro-120-cm-x-2-00/"><img src="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/p293f0dc9-6f21-4e3a-a0f1-6b2de14ea9ef/1794840438454-20gqy3.jpg" alt="Puerta Principal Doble Hoja · Cedro · 120 cm X 2.00 — Muebles Zacapa" loading="lazy" decoding="async" width="400" height="300"><span class="badge">Muebles Zacapa</span></a>
+  <div class="d"><small>Puertas</small><h3><a href="/muebles-zacapa/puerta-principal-doble-hoja-cedro-120-cm-x-2-00/">Puerta Principal Doble Hoja · Cedro · 120 cm X 2.00</a></h3><span class="est ">● Disponible</span><button type="button" class="add" data-add data-id="p293f0dc9-6f21-4e3a-a0f1-6b2de14ea9ef" data-empresa="Muebles Zacapa" data-titulo="Puerta Principal Doble Hoja · Cedro · 120 cm X 2.00" data-cat="Puertas" data-img="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/p293f0dc9-6f21-4e3a-a0f1-6b2de14ea9ef/1794840438454-20gqy3.jpg" data-url="/muebles-zacapa/puerta-principal-doble-hoja-cedro-120-cm-x-2-00/" aria-pressed="false"><span class="lg">＋ Agregar a cotización</span><span class="ct">＋ Cotizar</span></button></div>
+</article><article class="card" data-cat="Puertas" style="--c:#6b3f21">
+  <a class="im" href="/muebles-zacapa/puerta-principal-gunstock/"><img src="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/pae9c0a1c-3421-4c32-a97f-8a4972f62aa3/1794258488800-0hj3ae.jpg" alt="Puerta Principal · Gunstock — Muebles Zacapa" loading="lazy" decoding="async" width="400" height="300"><span class="badge">Muebles Zacapa</span></a>
+  <div class="d"><small>Puertas</small><h3><a href="/muebles-zacapa/puerta-principal-gunstock/">Puerta Principal · Gunstock</a></h3><span class="est ">● Disponible</span><button type="button" class="add" data-add data-id="pae9c0a1c-3421-4c32-a97f-8a4972f62aa3" data-empresa="Muebles Zacapa" data-titulo="Puerta Principal · Gunstock" data-cat="Puertas" data-img="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/pae9c0a1c-3421-4c32-a97f-8a4972f62aa3/1794258488800-0hj3ae.jpg" data-url="/muebles-zacapa/puerta-principal-gunstock/" aria-pressed="false"><span class="lg">＋ Agregar a cotización</span><span class="ct">＋ Cotizar</span></button></div>
+</article><article class="card" data-cat="Comedores y mesas" style="--c:#6b3f21">
+  <a class="im" href="/muebles-zacapa/juego-de-comedor-8-silla/"><img src="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/m1/1794253291172-r5417o.jpg" alt="Juego de Comedor 8 Silla — Muebles Zacapa" loading="lazy" decoding="async" width="400" height="300"><span class="badge">Muebles Zacapa</span></a>
+  <div class="d"><small>Comedores y mesas</small><h3><a href="/muebles-zacapa/juego-de-comedor-8-silla/">Juego de Comedor 8 Silla</a></h3><span class="est ">● Disponible</span><button type="button" class="add" data-add data-id="m1" data-empresa="Muebles Zacapa" data-titulo="Juego de Comedor 8 Silla" data-cat="Comedores y mesas" data-img="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/m1/1794253291172-r5417o.jpg" data-url="/muebles-zacapa/juego-de-comedor-8-silla/" aria-pressed="false"><span class="lg">＋ Agregar a cotización</span><span class="ct">＋ Cotizar</span></button></div>
+</article><article class="card" data-cat="Comedores y mesas" style="--c:#6b3f21">
+  <a class="im" href="/muebles-zacapa/mesa-de-comedor-6-sillas/"><img src="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/m2/1794253291999-8f7uat.jpg" alt="Mesa de Comedor 6 Sillas — Muebles Zacapa" loading="lazy" decoding="async" width="400" height="300"><span class="badge">Muebles Zacapa</span></a>
+  <div class="d"><small>Comedores y mesas</small><h3><a href="/muebles-zacapa/mesa-de-comedor-6-sillas/">Mesa de Comedor 6 Sillas</a></h3><span class="est ">● Disponible</span><button type="button" class="add" data-add data-id="m2" data-empresa="Muebles Zacapa" data-titulo="Mesa de Comedor 6 Sillas" data-cat="Comedores y mesas" data-img="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/m2/1794253291999-8f7uat.jpg" data-url="/muebles-zacapa/mesa-de-comedor-6-sillas/" aria-pressed="false"><span class="lg">＋ Agregar a cotización</span><span class="ct">＋ Cotizar</span></button></div>
+</article><article class="card" data-cat="General" style="--c:#0d6fb0">
+  <a class="im" href="/vitra-house/ventana-color-madera/"><img src="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/pde3a7767-b60c-4578-8e09-4d818b60c9ae/1794840055045-tjee92.jpg" alt="Ventana Color Madera — Vitra House" loading="lazy" decoding="async" width="400" height="300"><span class="badge">Vitra House</span></a>
+  <div class="d"><small>General</small><h3><a href="/vitra-house/ventana-color-madera/">Ventana Color Madera</a></h3><span class="est ">● Disponible</span><button type="button" class="add" data-add data-id="pde3a7767-b60c-4578-8e09-4d818b60c9ae" data-empresa="VitraHouse" data-titulo="Ventana Color Madera" data-cat="General" data-img="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/pde3a7767-b60c-4578-8e09-4d818b60c9ae/1794840055045-tjee92.jpg" data-url="/vitra-house/ventana-color-madera/" aria-pressed="false"><span class="lg">＋ Agregar a cotización</span><span class="ct">＋ Cotizar</span></button></div>
+</article><article class="card" data-cat="General" style="--c:#0d6fb0">
+  <a class="im" href="/vitra-house/puerta-pvc-color-madera/"><img src="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/pe0167919-25a3-43ff-b67c-504b34f0e304/1794839996664-u7vges.jpg" alt="Puerta PVC Color Madera — Vitra House" loading="lazy" decoding="async" width="400" height="300"><span class="badge">Vitra House</span></a>
+  <div class="d"><small>General</small><h3><a href="/vitra-house/puerta-pvc-color-madera/">Puerta PVC Color Madera</a></h3><span class="est ">● Disponible</span><button type="button" class="add" data-add data-id="pe0167919-25a3-43ff-b67c-504b34f0e304" data-empresa="VitraHouse" data-titulo="Puerta PVC Color Madera" data-cat="General" data-img="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/pe0167919-25a3-43ff-b67c-504b34f0e304/1794839996664-u7vges.jpg" data-url="/vitra-house/puerta-pvc-color-madera/" aria-pressed="false"><span class="lg">＋ Agregar a cotización</span><span class="ct">＋ Cotizar</span></button></div>
+</article><article class="card" data-cat="Interiores" style="--c:#0d6fb0">
+  <a class="im" href="/vitra-house/cielo-falso-e-iluminacion/"><img src="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/v1/1794255852091-rn7lfo.jpg" alt="Cielo falso e iluminación — Vitra House" loading="lazy" decoding="async" width="400" height="300"><span class="badge">Vitra House</span></a>
+  <div class="d"><small>Interiores</small><h3><a href="/vitra-house/cielo-falso-e-iluminacion/">Cielo falso e iluminación</a></h3><span class="est ">● Disponible</span><button type="button" class="add" data-add data-id="v1" data-empresa="VitraHouse" data-titulo="Cielo falso e iluminación" data-cat="Interiores" data-img="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/v1/1794255852091-rn7lfo.jpg" data-url="/vitra-house/cielo-falso-e-iluminacion/" aria-pressed="false"><span class="lg">＋ Agregar a cotización</span><span class="ct">＋ Cotizar</span></button></div>
+</article><article class="card" data-cat="Ventanas PVC" style="--c:#0d6fb0">
+  <a class="im" href="/vitra-house/ventanas-pvc-blancas-en-fachada/"><img src="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/v2/1794255853738-vqpegg.jpg" alt="Ventanas PVC blancas en fachada — Vitra House" loading="lazy" decoding="async" width="400" height="300"><span class="badge">Vitra House</span></a>
+  <div class="d"><small>Ventanas PVC</small><h3><a href="/vitra-house/ventanas-pvc-blancas-en-fachada/">Ventanas PVC blancas en fachada</a></h3><span class="est ">● Disponible</span><button type="button" class="add" data-add data-id="v2" data-empresa="VitraHouse" data-titulo="Ventanas PVC blancas en fachada" data-cat="Ventanas PVC" data-img="https://swjccmziyjtshqeqntlq.supabase.co/storage/v1/object/public/catalogo/v2/1794255853738-vqpegg.jpg" data-url="/vitra-house/ventanas-pvc-blancas-en-fachada/" aria-pressed="false"><span class="lg">＋ Agregar a cotización</span><span class="ct">＋ Cotizar</span></button></div>
+</article></div>
+  <a class="vertodo" href="/muebles-zacapa/">Ver todos los muebles →</a> &nbsp; <a class="vertodo" href="/vitra-house/">Ver ventanas y vidrio →</a>
+</div></section>
 
-// ===== Mezcla de productos publicados + creados en este navegador =====
-function mergeExtras(){
- const map=new Map();edits={};
- const orig=cloudOn?cloudRows.filter(x=>x.original).sort((a,b)=>(a.orden||0)-(b.orden||0)):[];
- if(cloudOn)cloudRows.forEach(x=>{if(x.original)return;if(x.edit)edits[x.id]=x;else map.set(x.id,x)});
- else{PUBLISHED.forEach(x=>{if(x.edit)edits[x.id]=x;else map.set(x.id,x)});
- localItems.forEach(x=>{if(x.edit)edits[x.id]=x;else if(x.deleted)map.delete(x.id);else map.set(x.id,x)})}
- extras=[...map.values()].sort((a,b)=>(b.created||0)-(a.created||0));
- // Ediciones de los productos originales: se aplican encima de BASE
- const vfb=orig.some(x=>x.brand==='VitraHouse')?[]:VITRA_FB;
- if(orig.length){baseView=[...orig,...vfb];return}
- baseView=BASE.map(b=>{const e=edits[b.id];if(!e)return b;const {edit,...f}=e;const x={...b,...f};if(!Array.isArray(e.images)||!e.images.length){x.images=[b.image];x.image=b.image}return x}).concat(vfb);
-}
-
-// ===== Tarjetas =====
-function availClass(a){return a==='Agotado'?'agotado':a==='Sobre pedido'?'pedido':''}
-function show(items,where){
- $(where).innerHTML=items.map(x=>{
-  const im=imgsOf(x),isNew=!!x.custom;
-  return `<article class="card">${isNew?'<span class="badge-new">Nuevo</span>':''}${im.length>1?`<span class="photos-n">📷 ${im.length}</span>`:''}<img loading="lazy" src="${im[0]||''}" alt="${esc(x.title)}" data-id="${esc(x.id)}"><div class="details"><span class="pill">${esc(x.brand)}</span>${x.avail?`<span class="avail ${availClass(x.avail)}">${esc(x.avail)}</span>`:''}<h3>${esc(x.title)}</h3><small>${esc(x.category)}</small>${x.price?`<div class="price">${money(x.price)}</div>`:''}${x.desc?`<p class="desc">${esc(x.desc)}</p>`:''}<button class="add-order" data-add="${esc(x.id)}">＋ Solicitar cotización</button>${!clientMode?`<button class="edit-btn admin-only" data-edit="${esc(x.id)}">✏ Editar</button>`:''}${isNew&&!clientMode?`<p><button data-delete="${esc(x.id)}">Eliminar</button></p>`:''}</div></article>`;
- }).join('')||'<p class="empty">No hay productos para mostrar.</p>';
-}
-function fillCategories(){
- const cats=[...new Set([...baseView,...extras].filter(x=>x.brand==='Muebles Zacapa').map(x=>x.category))].sort();
- const sel=$('category'),cur=sel.value;sel.innerHTML='<option value="">Todas las categorías</option>';
- cats.forEach(x=>{let o=document.createElement('option');o.value=o.textContent=x;sel.append(o)});sel.value=cats.includes(cur)?cur:'';
- const vcats=[...new Set([...baseView,...extras].filter(x=>x.brand==='VitraHouse').map(x=>x.category))].sort();
- const vs=$('vCategory'),vcur=vs.value;vs.innerHTML='<option value="">Todas las categorías</option>';
- vcats.forEach(x=>{let o=document.createElement('option');o.value=o.textContent=x;vs.append(o)});vs.value=vcats.includes(vcur)?vcur:'';
- if($('catList'))$('catList').innerHTML=[...new Set(allItems().map(x=>x.category))].sort().map(c=>`<option value="${esc(c)}">`).join('');
-}
-function render(){
- const muebles=[...extras,...baseView].filter(x=>x.brand==='Muebles Zacapa');
- const q=$('search').value.toLowerCase(),cat=$('category').value;
- const txt=x=>`${x.title} ${x.category} ${x.desc||''} ${x.material||''} ${x.color||''}`.toLowerCase();
- let a=muebles.filter(x=>(!cat||x.category===cat)&&txt(x).includes(q));show(a,'mueblesGrid');
- $('count').textContent=`Mostrando ${a.length} de ${muebles.length} productos`;
- const vitra=[...extras,...baseView].filter(x=>x.brand==='VitraHouse');const vq=$('vSearch').value.toLowerCase(),vc=$('vCategory').value;
- let v=vitra.filter(x=>(!vc||x.category===vc)&&txt(x).includes(vq));show(v,'vitraGrid');
- $('vCount').textContent=`Mostrando ${v.length} de ${vitra.length} trabajos`;$('tabVitra').textContent=`VitraHouse (${vitra.length})`;
- let b=extras.filter(x=>(!$('extraBrand').value||x.brand===$('extraBrand').value)&&txt(x).includes($('extraSearch').value.toLowerCase()));show(b,'extrasGrid');
- $('extraCount').textContent=`${b.length} producto(s) nuevo(s)`;
- $('tabMuebles').textContent=`Muebles Zacapa (${muebles.length})`;
- $('tabNuevos').textContent=`✨ Nuevos productos (${extras.length})`;$('tabNuevos').classList.toggle('hidden',!extras.length);
-}
-
-// ===== Pestañas y eventos =====
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));render()});
-['search','category','extraSearch','extraBrand','vSearch','vCategory'].forEach(x=>$(x).addEventListener('input',render));
-
-// ===== Detalle del producto =====
-function openDetail(id){
- const x=allItems().find(i=>i.id===id);if(!x)return;const im=imgsOf(x);
- $('large').src=im[0]||'';
- $('thumbs').innerHTML=im.length>1?im.map((u,k)=>`<img src="${u}" data-k="${k}" class="${k?'':'on'}" alt="Foto ${k+1}">`).join(''):'';
- const rows=[['Empresa',x.brand],['Categoría',x.category],['Precio',x.price?money(x.price):''],['Disponibilidad',x.avail],['Medidas',x.size],['Material / acabado',x.material],['Color',x.color]].filter(r=>r[1]);
- $('pvInfo').innerHTML=`<span class="pill">${esc(x.brand)}</span><h2>${esc(x.title)}</h2><table class="specs">${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${x.desc?`<p>${esc(x.desc)}</p>`:''}<button class="add-order" data-add="${esc(x.id)}">＋ Solicitar cotización</button>`;
- $('preview').showModal();
-}
-$('thumbs').addEventListener('click',e=>{const t=e.target.closest('img[data-k]');if(!t)return;$('large').src=t.src;$('thumbs').querySelectorAll('img').forEach(i=>i.classList.toggle('on',i===t))});
-document.addEventListener('click',e=>{
- const im=e.target.closest('.card img[data-id]');if(im)openDetail(im.dataset.id);
- const ed=e.target.closest('[data-edit]');if(ed&&!clientMode)startEdit(ed.dataset.edit);
- const del=e.target.closest('[data-delete]');if(del&&!clientMode&&confirm('¿Eliminar este producto?'))remove(del.dataset.delete);
- const add=e.target.closest('[data-add]');if(add){orderAdd(add.dataset.add);add.textContent='✓ Agregado';setTimeout(()=>{if(add.isConnected)add.textContent='＋ Solicitar cotización'},1300)}
-});
-$('close').onclick=()=>$('preview').close();
-
-// ===== Crear producto (solo administración) =====
-if(!clientMode){
- $('quickUpload').onclick=()=>{resetForm();document.querySelector('[data-tab="config"]').click();$('title').focus()};
- $('photos').addEventListener('change',()=>{const files=[...$('photos').files];$('fileCount').textContent=files.length?`${files.length} foto(s) seleccionada(s). La primera será la principal.`:'No hay imágenes seleccionadas.';$('filePreview').replaceChildren();files.slice(0,12).forEach(f=>{const cell=document.createElement('div'),img=document.createElement('img'),name=document.createElement('small');const u=URL.createObjectURL(f);img.src=u;img.onload=()=>URL.revokeObjectURL(u);name.textContent=f.name;cell.append(img,name);$('filePreview').append(cell)});if(files.length>12){let t=document.createElement('small');t.textContent=`Y ${files.length-12} más`;$('filePreview').append(t)}});
- $('resetForm').onclick=()=>{if(editingId)startEdit(editingId);else resetForm()};
- $('cancelEdit').onclick=()=>{resetForm();$('status').textContent='Edición cancelada.'};
- $('curPhotos').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;const k=+b.dataset.k;if(b.dataset.ph==='del')editImages.splice(k,1);else editImages.unshift(editImages.splice(k,1)[0]);drawCurPhotos()});
- $('save').onclick=saveProduct;
- $('export').onclick=()=>{let blob=new Blob([JSON.stringify({version:2,items:localItems})],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='catalogo_unificado_productos.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)};
- $('import').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data.items))throw Error('Formato JSON no válido');let valid=data.items.filter(x=>x.id&&(x.deleted||(x.edit&&x.title)||(x.title&&['VitraHouse','Muebles Zacapa'].includes(x.brand)&&imgsOf(x).every(u=>typeof u==='string'&&u.startsWith('data:image/'))&&imgsOf(x).length)));await transact('readwrite',st=>valid.forEach(x=>st.put(x.deleted||x.edit?x:{...x,custom:true})));$('status').textContent=`Importados ${valid.length} producto(s).`;await refresh()}catch(err){$('status').textContent='Error al importar: '+err.message}};
- $('clear').onclick=async()=>{if(!confirm('¿Eliminar todos los productos creados en este navegador?'))return;await transact('readwrite',st=>st.clear());await refresh();$('status').textContent='Productos eliminados de este navegador.'};
- $('publish').onclick=publishCatalog;
- $('pickSource').onchange=async e=>{const f=e.target.files[0];if(!f)return;sourceHTML=await f.text();publishCatalog()};
-}
-function resetForm(){['title','cat','price','size','material','color','desc'].forEach(k=>$(k).value='');$('avail').value='Disponible';$('photos').value='';$('filePreview').replaceChildren();$('fileCount').textContent='No hay imágenes seleccionadas.';editingId=null;editImages=[];setFormMode()}
-function setFormMode(){
- const on=!!editingId;$('formTitle').textContent=on?'✏ Editar producto':'＋ Crear producto';
- $('formHint').textContent=on?'Cambia lo que necesites y presiona Guardar cambios. Puedes quitar fotos, elegir la principal o agregar nuevas.':'Completa la información del producto y agrega sus fotografías. La primera foto será la principal.';
- $('save').textContent=on?'💾 Guardar cambios':'💾 Guardar producto';$('cancelEdit').classList.toggle('hidden',!on);$('resetForm').textContent=on?'Deshacer cambios':'Limpiar formulario';
- $('curPhotosWrap').classList.toggle('hidden',!on);$('photosLabel').textContent=on?'Agregar más fotografías (opcional)':'Fotografías del producto * (puedes elegir varias)';
- $('editingBanner').classList.toggle('hidden',!on);if(on){const x=allItems().find(i=>i.id===editingId);$('editingBanner').textContent='Editando: '+(x?x.title:'')}
- if(on)drawCurPhotos();
-}
-function drawCurPhotos(){$('curPhotos').innerHTML=editImages.map((u,k)=>`<div class="${k?'':'main'}">${k?'':'<span class="tag">Principal</span>'}<img src="${u}" alt="Foto ${k+1}"><div class="ph-act">${k?`<button type="button" data-ph="main" data-k="${k}">★ Principal</button>`:''}<button type="button" data-ph="del" data-k="${k}">✕ Quitar</button></div></div>`).join('')||'<small>Sin fotos: agrega al menos una.</small>'}
-function startEdit(id){
- const x=allItems().find(i=>i.id===id);if(!x)return;resetForm();editingId=id;editImages=imgsOf(x).slice();
- $('brand').value=x.brand;$('title').value=x.title||'';$('cat').value=x.category||'';$('price').value=x.price??'';$('size').value=x.size||'';$('material').value=x.material||'';$('color').value=x.color||'';$('avail').value=x.avail||'Disponible';$('desc').value=x.desc||'';
- setFormMode();$('status').textContent='';document.querySelector('[data-tab="config"]').click();editingId=id;setFormMode();$('config').scrollIntoView({behavior:'smooth'});$('title').focus();
-}
-// Reduce cada foto a máx. 1400 px para que el catálogo cargue rápido
-const fileData=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),img=new Image();img.onload=()=>{const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.82))};img.onerror=()=>{URL.revokeObjectURL(u);rej(Error('No se pudo leer '+f.name))};img.src=u});
-async function saveProduct(){
- const fs=[...$('photos').files],title=$('title').value.trim();
- if(!title){$('status').textContent='Escribe el nombre del producto.';$('title').focus();return}
- if(cloudOn&&!session){$('status').textContent='🔒 Inicia sesión en el recuadro de arriba para guardar.';$('cloudBox').scrollIntoView({behavior:'smooth'});return}
- if(editingId)return saveEdit(fs,title);
- if(!fs.length){$('status').textContent='Agrega al menos una fotografía del producto.';return}
- try{
-  $('status').textContent='Guardando…';const images=[];for(const f of fs)images.push(await fileData(f));
-  const p={id:'p'+(crypto.randomUUID?crypto.randomUUID():Date.now()),brand:$('brand').value,title,category:$('cat').value.trim()||'General',price:$('price').value?Number($('price').value):null,size:$('size').value.trim(),material:$('material').value.trim(),color:$('color').value.trim(),avail:$('avail').value,desc:$('desc').value.trim(),images,image:images[0],custom:true,created:Date.now()};
-  if(cloudOn){$('status').textContent='Subiendo fotos a la nube…';await saveCloud(p,'nuevo')}else await transact('readwrite',st=>st.put(p));
-  resetForm();$('status').textContent=cloudOn?`✓ Producto «${title}» publicado. Ya lo ven los clientes.`:`✓ Producto «${title}» guardado con ${images.length} foto(s). Recuerda descargar el catálogo actualizado para publicarlo.`;await refresh();
- }catch(e){$('status').textContent='Error al guardar: '+e.message}
-}
-
-async function saveEdit(fs,title){
- try{
-  $('status').textContent='Guardando cambios…';const added=[];for(const f of fs)added.push(await fileData(f));
-  const images=[...editImages,...added];if(!images.length){$('status').textContent='El producto necesita al menos una foto.';return}
-  const fields={brand:$('brand').value,title,category:$('cat').value.trim()||'General',price:$('price').value?Number($('price').value):null,size:$('size').value.trim(),material:$('material').value.trim(),color:$('color').value.trim(),avail:$('avail').value,desc:$('desc').value.trim()};
-  const base=BASE.find(b=>b.id===editingId);let rec;
-  if(base){const same=images.length===1&&images[0]===base.image;rec={id:base.id,edit:true,...fields,updated:Date.now()};if(!same){rec.images=images;rec.image=images[0]}}
-  else{const old=allItems().find(i=>i.id===editingId)||{};rec={...old,...fields,images,image:images[0],custom:!old.original,updated:Date.now()};delete rec.deleted}
-  if(cloudOn){$('status').textContent='Guardando en la nube…';await saveCloud(base?{...rec,images:rec.images||[]}:rec,base?'edicion':(rec.original?'original':'nuevo'))}else await transact('readwrite',st=>st.put(rec));
-  resetForm();$('status').textContent=cloudOn?`✓ Cambios publicados en «${title}». Ya los ven los clientes.`:`✓ Cambios guardados en «${title}». Recuerda descargar el catálogo actualizado para publicarlos.`;await refresh();
- }catch(e){$('status').textContent='Error al guardar: '+e.message}
-}
-
-// ===== Almacenamiento local (IndexedDB) =====
-function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open('catalogo_unificado_v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-function transact(mode,fn){return new Promise((res,rej)=>{let t=db.transaction('photos',mode),store=t.objectStore('photos');fn(store);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
-async function refresh(){if(db)localItems=await new Promise((res,rej)=>{let r=db.transaction('photos').objectStore('photos').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});if(cloudOn){try{cloudRows=await cloudLoad();cloudError=''}catch(e){cloudError=e.message}}if(!BASE.length&&!cloudRows.some(x=>x.original)){try{const rb=await fetch('base-original.json',{cache:'no-store'});if(rb.ok)BASE.push(...await rb.json())}catch(e){}}if(!VITRA_FB.length&&!cloudRows.some(x=>x.original&&x.brand==='VitraHouse')){try{const rv=await fetch('vitra-original.json',{cache:'no-store'});if(rv.ok)VITRA_FB.push(...(await rv.json()).map((x,k)=>({...x,images:[x.image],original:true,custom:false,orden:k+1})))}catch(e){}}mergeExtras();fillCategories();render();drawCloudBox()}
-async function remove(id){
- if(cloudOn){try{const x=extras.find(i=>i.id===id);await cloudDelete(id);if(x)deleteImages(imgsOf(x));await refresh()}catch(e){alert('No se pudo eliminar: '+e.message)}return}
- if(PUBLISHED.some(x=>x.id===id))await transact('readwrite',st=>st.put({id,deleted:true}));// marca para quitarlo en la próxima publicación
- else await transact('readwrite',st=>st.delete(id));
- await refresh();
-}
-
-// ===== Nube (Supabase): lectura pública, escritura solo del administrador =====
-function sbHeaders(token){return{apikey:SUPABASE_KEY,Authorization:'Bearer '+(token||SUPABASE_KEY)}}
-function sbMsg(m,status){m=String(m||'');if(/invalid login/i.test(m))return 'Correo o contraseña incorrectos.';if(/email not confirmed/i.test(m))return 'El correo aún no está confirmado en Supabase.';if(/row-level security|permission denied|Unauthorized/i.test(m)||status===401||status===403)return 'Esta cuenta no tiene permiso para modificar el catálogo.';return m||('Error '+status)}
-async function sbFetch(path,opt={}){const r=await fetch(SUPABASE_URL+path,opt);if(!r.ok){let m='';try{const j=await r.json();m=j.message||j.error_description||j.msg||j.error||''}catch(e){}throw Error(sbMsg(m,r.status))}return r}
-function rowToItem(r){const images=Array.isArray(r.images)?r.images:[];return{id:r.id,brand:r.brand,title:r.title,category:r.category||'General',price:r.price==null?null:Number(r.price),size:r.size||'',material:r.material||'',color:r.color||'',avail:r.avail||'Disponible',desc:r.descr||'',images,image:images[0],custom:r.tipo==='nuevo',edit:r.tipo==='edicion',original:r.tipo==='original',orden:r.orden||0,created:Date.parse(r.created_at)||0}}
-function itemToRow(x,tipo){return{id:x.id,tipo,brand:x.brand,title:x.title,category:x.category||'General',price:x.price??null,size:x.size||'',material:x.material||'',color:x.color||'',avail:x.avail||'Disponible',descr:x.desc||'',images:x.images||[]}}
-async function cloudLoad(){const r=await sbFetch('/rest/v1/catalogo_productos?select=*&order=created_at.desc',{headers:sbHeaders(),cache:'no-store'});return(await r.json()).map(rowToItem)}
-async function cloudUpsert(row){const t=await getToken();await sbFetch('/rest/v1/catalogo_productos?on_conflict=id',{method:'POST',headers:{...sbHeaders(t),'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)})}
-async function cloudDelete(id){const t=await getToken();await sbFetch('/rest/v1/catalogo_productos?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:sbHeaders(t)})}
-async function uploadImage(u,id){if(!String(u).startsWith('data:'))return u;const t=await getToken();let blob=await(await fetch(u)).blob();if(!['image/jpeg','image/png','image/webp'].includes(blob.type)||blob.size>4500000){try{blob=await(await fetch(await fileData(blob))).blob()}catch(e){}}const ext=blob.type==='image/png'?'png':blob.type==='image/webp'?'webp':'jpg';const path=String(id).replace(/[^a-zA-Z0-9_-]/g,'')+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;await sbFetch('/storage/v1/object/'+SB_BUCKET+'/'+path,{method:'POST',headers:{...sbHeaders(t),'Content-Type':blob.type||'image/jpeg','x-upsert':'true'},body:blob});return SUPABASE_URL+'/storage/v1/object/public/'+SB_BUCKET+'/'+path}
-async function deleteImages(urls){const pre=SUPABASE_URL+'/storage/v1/object/public/'+SB_BUCKET+'/';for(const u of urls){if(!String(u).startsWith(pre))continue;try{const t=await getToken();await fetch(SUPABASE_URL+'/storage/v1/object/'+SB_BUCKET+'/'+u.slice(pre.length),{method:'DELETE',headers:sbHeaders(t)})}catch(e){}}}
-async function saveCloud(x,tipo){const images=[];for(const u of(x.images||[]))images.push(await uploadImage(u,x.id));await cloudUpsert(itemToRow({...x,images},tipo))}
-function loadSession(){try{session=JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch(e){session=null}}
-function saveSession(v){session=v;try{v?localStorage.setItem(SESSION_KEY,JSON.stringify(v)):localStorage.removeItem(SESSION_KEY)}catch(e){}}
-function keepSession(j,email){saveSession({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||email})}
-async function signIn(email,password){const r=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});keepSession(await r.json(),email)}
-async function getToken(){if(!session)throw Error('Inicia sesión para guardar cambios.');if(session.expires_at-60<Date.now()/1000){try{const r=await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});keepSession(await r.json(),session.email)}catch(e){saveSession(null);drawCloudBox();throw Error('Tu sesión venció. Vuelve a iniciar sesión.')}}return session.access_token}
-async function signOut(){try{await fetch(SUPABASE_URL+'/auth/v1/logout',{method:'POST',headers:sbHeaders(session&&session.access_token)})}catch(e){}saveSession(null);drawCloudBox()}
-function pendingLocal(){return[...PUBLISHED,...localItems.filter(x=>!x.deleted)]}
-function drawCloudBox(){
- const box=$('cloudBox');if(!box)return;
- $('pubBox').classList.toggle('hidden',cloudOn);$('localActions').classList.toggle('hidden',cloudOn);box.classList.toggle('hidden',!cloudOn);if(!cloudOn)return;
- box.classList.toggle('cloud-ok',!!session);
- if(session){const n=pendingLocal().length;box.innerHTML=`<strong>☁ Conectado como ${esc(session.email)}</strong><p style="margin:6px 0">Lo que guardes o edites se publica al instante en el catálogo de los clientes.${cloudError?` <span style="color:#b42318">No se pudo leer la nube: ${esc(cloudError)}</span>`:''}</p><p class="actions">${n?`<button class="primary" id="migrate" type="button">⬆ Subir a la nube ${n} producto(s) guardado(s) en este navegador</button>`:''}<button id="logout" type="button">Cerrar sesión</button></p><p id="cloudStatus" aria-live="polite"></p>`;$('logout').onclick=signOut;if($('migrate'))$('migrate').onclick=migrateLocal}
- else{box.innerHTML=`<strong>🔒 Inicia sesión para crear y editar productos</strong><p style="margin:6px 0">Los cambios se publican al instante para los clientes.</p><form class="cloud-login" id="loginForm"><input id="loginEmail" type="email" autocomplete="username" placeholder="Correo del administrador" required><input id="loginPass" type="password" autocomplete="current-password" placeholder="Contraseña" required><button class="primary" type="submit">Entrar</button></form><p id="cloudStatus" aria-live="polite"></p>`;
-  $('loginForm').onsubmit=async e=>{e.preventDefault();$('cloudStatus').textContent='Entrando…';try{await signIn($('loginEmail').value.trim(),$('loginPass').value);await refresh()}catch(err){$('cloudStatus').textContent=err.message}}}
-}
-async function migrateLocal(){
- const items=pendingLocal();if(!items.length)return;const st=$('cloudStatus');let ok=0;
- try{for(const x of items){st.textContent=`Subiendo ${ok+1} de ${items.length}…`;
-  if(x.edit){const base=BASE.find(b=>b.id===x.id);const im=imgsOf(x);const same=!im.length||(im.length===1&&base&&im[0]===base.image);await saveCloud({...x,images:same?[]:im},'edicion')}
-  else await saveCloud({...x,images:imgsOf(x)},'nuevo');ok++}
-  if(db)await transact('readwrite',s2=>s2.clear());await refresh();$('cloudStatus').textContent=`✓ Se subieron ${ok} producto(s) a la nube.`}
- catch(e){st.textContent=`Se subieron ${ok} de ${items.length}. Error: ${e.message}`}
-}
-
-// ===== Publicar: genera index.html con los productos incluidos =====
-async function publishCatalog(){
- const st=$('pubStatus');const MK='/*'+'PUB*/';
- try{
-  if(!sourceHTML){st.textContent='Preparando…';const r=await fetch(location.href.split('#')[0].split('?')[0],{cache:'no-store'});if(!r.ok)throw Error('sin acceso');sourceHTML=await r.text()}
- }catch(e){$('pickSourceWrap').classList.remove('hidden');st.textContent='Abriste el archivo desde tu equipo: selecciona el index.html actual con el botón de al lado para generar la versión actualizada.';return}
- const parts=sourceHTML.split(MK);
- if(parts.length!==3){sourceHTML=null;st.textContent='El archivo seleccionado no es este catálogo. Selecciona el index.html correcto.';return}
- const prods=extras.map(x=>{const images=imgsOf(x);const {id,brand,title,category,price,size,material,color,avail,desc,created}=x;return{id,brand,title,category,price,size,material,color,avail,desc,images,image:images[0],custom:true,created}});
- const eds=Object.values(edits).map(e=>{const {id,brand,title,category,price,size,material,color,avail,desc,images}=e;const r={id,edit:true,brand,title,category,price,size,material,color,avail,desc};if(Array.isArray(images)&&images.length){r.images=images;r.image=images[0]}return r});
- const data=JSON.stringify([...prods,...eds]).replace(/</g,'\\u003c').replace(/\*/g,'\\u002a');
- const html=[parts[0],data,parts[2]].join(MK);
- const u=URL.createObjectURL(new Blob([html],{type:'text/html'})),a=document.createElement('a');a.href=u;a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);
- st.textContent=`✓ Se descargó index.html con ${extras.length} producto(s) nuevo(s) y ${Object.keys(edits).length} producto(s) editado(s). Súbelo a GitHub (repositorio Catalogo-unificado.) reemplazando el archivo actual; en 1–2 minutos los clientes lo verán en el enlace.`;
-}
-
-// ===== Compartir: solo el enlace de clientes =====
-$('shareCatalog')?.addEventListener('click',async()=>{
- const status=$('shareStatus');status.classList.remove('hidden');
- const link=new URL(PUBLIC_URL);link.searchParams.set('vista','cliente');const url=link.href;
- status.replaceChildren();
- const title=document.createElement('strong');title.textContent='Enlace del catálogo en línea para clientes (solo consulta y cotización):';
- const field=document.createElement('input');field.type='text';field.readOnly=true;field.value=url;field.style.cssText='display:block;width:100%;padding:10px;margin:9px 0;border:1px solid #b9d8d2;border-radius:8px';
- const copy=document.createElement('button');copy.textContent='Copiar enlace';copy.type='button';copy.className='primary';
- copy.onclick=async()=>{try{await navigator.clipboard.writeText(url);copy.textContent='¡Enlace copiado!'}catch(e){field.select();copy.textContent='Selecciona y copia el enlace'}};
- const open=document.createElement('a');open.href=url;open.target='_blank';open.rel='noopener';open.textContent='Ver como cliente';open.style.marginLeft='12px';
- const wa=document.createElement('a');wa.href='https://wa.me/?text='+encodeURIComponent('Te comparto nuestro catálogo de Muebles Zacapa y VitraHouse. Puedes ver los productos y solicitar una cotización por WhatsApp: '+url);wa.target='_blank';wa.rel='noopener';wa.textContent='Compartir por WhatsApp';wa.style.cssText='display:inline-block;margin:10px 0 0 12px';
- status.append(title,field,copy,open,wa);
- if(navigator.share){try{await navigator.share({title:'Catálogo Muebles Zacapa y VitraHouse',text:'Mira nuestro catálogo y solicita tu cotización',url})}catch(e){}}
-});
-
-// ===== Cotización por WhatsApp (funciona en todas las vistas) =====
-// Guarda la solicitud en la nube para que aparezca en el programa de presupuestos.
-// Si falla, el WhatsApp se abre igual.
-function enviarSolicitudNube(d){if(!cloudOn)return;try{fetch(SUPABASE_URL+'/rest/v1/catalogo_solicitudes',{method:'POST',keepalive:true,headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(d)}).catch(()=>{})}catch(e){}}
-function orderAdd(id){if(!clientMode)return;const item=allItems().find(x=>x.id===id);if(!item)return;let entry=orderItems.find(x=>x.id===id);if(entry)entry.qty++;else orderItems.push({id:item.id,title:item.title,category:item.category,brand:item.brand,qty:1});orderRender()}
-function orderRender(){$('orderCount').textContent=orderItems.reduce((n,x)=>n+x.qty,0);const lines=$('orderLines');lines.replaceChildren();if(!orderItems.length){lines.textContent='No has seleccionado productos. Puedes solicitar una cotización general.';return}for(const item of orderItems){const line=document.createElement('div');line.className='orderline';const label=document.createElement('span');label.textContent=item.title+' · '+item.brand+' · Cantidad: '+item.qty;const plus=document.createElement('button');plus.textContent='+';plus.onclick=()=>{item.qty++;orderRender()};const minus=document.createElement('button');minus.textContent='−';minus.onclick=()=>{item.qty--;if(!item.qty)orderItems=orderItems.filter(x=>x!==item);orderRender()};line.append(label,minus,plus);lines.append(line)}}
-function bindOrder(){
- if(!clientMode)return;// La cotización solo funciona en el enlace de clientes
- $('openOrder').onclick=()=>{orderRender();const b=[...new Set(orderItems.map(x=>x.brand))];if(b.length===1)$('orderBrand').value=b[0];$('orderDialog').showModal()};
- $('closeOrder').onclick=()=>$('orderDialog').close();
- $('quoteShortcut').onclick=()=>$('openOrder').click();
- $('sendOrder').onclick=()=>{const brand=$('orderBrand').value;const name=$('customerName').value.trim();if(!name){$('orderWarning').textContent='Escribe tu nombre para solicitar la cotización.';return}const chosen=orderItems.filter(x=>x.brand===brand);if(orderItems.length&&!chosen.length){$('orderWarning').textContent='Los productos seleccionados pertenecen a la otra empresa. Cambia el destinatario.';return}const locationText=$('customerLocation').value.trim(),notes=$('orderNotes').value.trim();const phone=$('customerPhone').value.trim();const lines=['Hola, deseo solicitar una cotización de '+brand+'.','Cliente: '+name];if(phone)lines.push('Teléfono: '+phone);if(locationText)lines.push('Ubicación: '+locationText);lines.push('',chosen.length?'Productos para cotizar:':'Solicitud de cotización general:');chosen.forEach((x,i)=>lines.push((i+1)+'. '+x.title+' ('+x.category+') — cantidad: '+x.qty));if(notes)lines.push('','Medidas y especificaciones: '+notes);const link=new URL(PUBLIC_URL);link.searchParams.set('vista','cliente');lines.push('','Catálogo: '+link.href);enviarSolicitudNube({empresa:brand,cliente:name.slice(0,120),telefono:phone.slice(0,40),ubicacion:locationText.slice(0,200),detalles:notes.slice(0,2000),productos:chosen.slice(0,60).map(x=>({id:x.id,title:String(x.title).slice(0,200),category:String(x.category||'').slice(0,120),qty:x.qty}))});const waUrl='https://wa.me/'+ORDER_PHONES[brand]+'?text='+encodeURIComponent(lines.join('\n'));$('orderWarning').textContent='Abriendo WhatsApp… Presiona Enviar en WhatsApp para remitir tu solicitud.';let w=null;try{w=window.open(waUrl,'_blank')}catch(e){w=null}if(w){try{w.opener=null}catch(e){}}else{location.href=waUrl}// Si el navegador bloquea la ventana nueva, abre WhatsApp en la misma pestaña
-};
- orderRender();
-}
-// El panel de cotización está después de este script: se enlaza cuando el documento termina de cargar
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindOrder);else bindOrder();
-
-// ===== Arranque =====
-mergeExtras();fillCategories();render();
-loadSession();drawCloudBox();
-openDB().then(d=>{db=d;refresh()}).catch(e=>{if($('status')&&!cloudOn)$('status').textContent='Este navegador no permite almacenamiento local: '+e.message;refresh()});
-// Al volver a la pestaña se cargan los cambios más recientes
-if(cloudOn)document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!editingId)refresh()});
-</script><aside class="orderbar" id="orderbar"><span><strong>📋 Mi cotización</strong> · <span id="orderCount">0</span> producto(s)</span><button id="openOrder" type="button">Solicitar cotización por WhatsApp</button></aside><dialog class="orderpanel" id="orderDialog"><button id="closeOrder" type="button" style="float:right">✕ Cerrar</button><h2>Solicitud de cotización</h2><p>Selecciona los productos que te interesan y solicita una cotización sin compromiso. También puedes consultar sin seleccionar productos.</p><div id="orderLines"></div><label for="orderBrand">Empresa a cotizar</label><select id="orderBrand"><option value="Muebles Zacapa">Muebles Zacapa</option><option value="VitraHouse">VitraHouse</option></select><label for="customerName">Tu nombre</label><input id="customerName" placeholder="Nombre del cliente"><label for="customerPhone">Teléfono / WhatsApp (opcional)</label><input id="customerPhone" inputmode="tel" maxlength="40" placeholder="Ej. 9999-9999"><label for="customerLocation">Ubicación / municipio (opcional)</label><input id="customerLocation" placeholder="Municipio o dirección"><label for="orderNotes">Medidas, material, color y detalles para cotizar (opcional)</label><textarea id="orderNotes" placeholder="Ejemplo: medidas, color, cantidad o instalación"></textarea><p id="orderWarning" role="status"></p><button class="order-send" id="sendOrder" type="button">Enviar solicitud de cotización por WhatsApp</button></dialog></body></html>
+<section class="pasos"><div class="wrap">
+  <h2 style="margin-bottom:26px">Cotizar muebles y ventanas es fácil</h2>
+  <div class="g">
+    <div class="paso"><b>1</b><h3>Elija</h3><p>Toque «Agregar a cotización» en los productos que le gustan.</p></div>
+    <div class="paso"><b>2</b><h3>Cuéntenos</h3><p>Escriba su nombre, su ubicación y las medidas aproximadas.</p></div>
+    <div class="paso"><b>3</b><h3>Reciba su precio</h3><p>Su solicitud llega por WhatsApp y le respondemos con la cotización formal.</p></div>
+  </div>
+</div></section>
+</main>
+<footer id="contacto"><div class="wrap">
+  <div><b>Representaciones e Inversiones Tinoco S. de R. L.</b>Muebles Zacapa · Vitra House · Farmacias de Occidente · All Supplier HN</div>
+  <div><b>WhatsApp</b><a href="https://wa.me/50488259297" rel="noopener">+504 8825-9297</a></div>
+  <div><b>Correo</b><a href="mailto:yassertt@hotmail.com">yassertt@hotmail.com</a></div>
+  <div><b>Empresas</b><a href="/nosotros/">Quiénes somos</a><br><a href="/muebles-zacapa/">Muebles Zacapa</a><br><a href="/vitra-house/">Vitra House</a><br><a href="/farmacias-de-occidente/">Farmacias de Occidente</a><br><a href="/all-supplier-hn/">All Supplier HN</a></div>
+  <div class="min">© 2026 Representaciones e Inversiones Tinoco S. de R. L. · Honduras</div>
+</div></footer>
+<div class="flota">
+  <a class="lc" href="/cotizacion/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h10a2 2 0 0 1 2 2v14l-3-2-2 2-2-2-2 2-2-2-3 2V6a2 2 0 0 1 2-2Zm1 4v2h8V8H8Zm0 4v2h6v-2H8Z"/></svg><span class="l">Mi cotización</span> <b data-cot-n>0</b></a>
+  <a class="wa" href="https://wa.me/50488259297?text=Hola%2C%20quisiera%20informaci%C3%B3n." rel="noopener" aria-label="Escribir por WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
+</div>
+<script>window.SITIO={"dominio":"https://inversionestinoco.com","waGrupo":"50488259297","wa":{"Muebles Zacapa":"50488259297","VitraHouse":"50488259297"},"sb":{"url":"https://swjccmziyjtshqeqntlq.supabase.co","key":"sb_publishable_XOZ38hBxCZC4bUiktw9fqA_tm28UqOP"}};</script>
+<script src="/recursos/app.js?v=5c8e6623f1e5" defer></script>
+</body>
+</html>

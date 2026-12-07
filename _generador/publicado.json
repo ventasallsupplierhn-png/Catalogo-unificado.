@@ -1,0 +1,383 @@
+{
+ "archivos": {
+  "404.html": 1,
+  "CNAME": 1,
+  "all-supplier-hn/index.html": 1,
+  "cotizacion/index.html": 1,
+  "farmacias-de-occidente/index.html": 1,
+  "index.html": 1,
+  "muebles-zacapa/alacena-mueble-de-cocina/index.html": 1,
+  "muebles-zacapa/cama-caoba/index.html": 1,
+  "muebles-zacapa/casa-para-perro/index.html": 1,
+  "muebles-zacapa/closet-modelo-1/index.html": 1,
+  "muebles-zacapa/closet-modelo-2/index.html": 1,
+  "muebles-zacapa/cuadro-tallado/index.html": 1,
+  "muebles-zacapa/escritorio-moderno-modelo-1/index.html": 1,
+  "muebles-zacapa/escritorio-moderno-modelo-2/index.html": 1,
+  "muebles-zacapa/escritorio-moderno-modelo-3/index.html": 1,
+  "muebles-zacapa/escritorio/index.html": 1,
+  "muebles-zacapa/esquinera/index.html": 1,
+  "muebles-zacapa/gabeta-esquina/index.html": 1,
+  "muebles-zacapa/index.html": 1,
+  "muebles-zacapa/juego-de-comedor-8-silla/index.html": 1,
+  "muebles-zacapa/juego-de-comedor-modelo-1/index.html": 1,
+  "muebles-zacapa/juego-de-comedor-modelo-2/index.html": 1,
+  "muebles-zacapa/juego-para-sala-de-conferencias/index.html": 1,
+  "muebles-zacapa/mesa-de-centro-sala/index.html": 1,
+  "muebles-zacapa/mesa-de-comedor-6-sillas/index.html": 1,
+  "muebles-zacapa/mesa-para-sala-de-conferencias/index.html": 1,
+  "muebles-zacapa/mueble-de-cocina-gris/index.html": 1,
+  "muebles-zacapa/mueble-de-cocina-modelo-1/index.html": 1,
+  "muebles-zacapa/mueble-de-cocina-modelo-2/index.html": 1,
+  "muebles-zacapa/mueble-de-cocina-moderno-modelo-1/index.html": 1,
+  "muebles-zacapa/mueble-de-cocina-moderno-modelo-2/index.html": 1,
+  "muebles-zacapa/mueble-de-cocina-moderno-modelo-3/index.html": 1,
+  "muebles-zacapa/mueble-de-cocina-negro/index.html": 1,
+  "muebles-zacapa/pieza-19/index.html": 1,
+  "muebles-zacapa/pieza-20/index.html": 1,
+  "muebles-zacapa/pieza-21/index.html": 1,
+  "muebles-zacapa/pieza-22/index.html": 1,
+  "muebles-zacapa/pieza-23/index.html": 1,
+  "muebles-zacapa/pieza-24/index.html": 1,
+  "muebles-zacapa/pieza-36/index.html": 1,
+  "muebles-zacapa/pieza-37/index.html": 1,
+  "muebles-zacapa/pieza-39/index.html": 1,
+  "muebles-zacapa/pieza-40/index.html": 1,
+  "muebles-zacapa/pieza-41/index.html": 1,
+  "muebles-zacapa/pieza-42/index.html": 1,
+  "muebles-zacapa/pieza-43/index.html": 1,
+  "muebles-zacapa/pieza-44/index.html": 1,
+  "muebles-zacapa/pieza-45/index.html": 1,
+  "muebles-zacapa/puerta-principal-doble-hoja-cedro-120-cm-x-2-00/index.html": 1,
+  "muebles-zacapa/puerta-principal-doble-hoja/index.html": 1,
+  "muebles-zacapa/puerta-principal-gunstock/index.html": 1,
+  "muebles-zacapa/puerta-principal-modelo-1/index.html": 1,
+  "muebles-zacapa/puerta-principal-modelo-2/index.html": 1,
+  "nosotros/index.html": 1,
+  "recursos/app.js": 1,
+  "recursos/estilos.css": 1,
+  "robots.txt": 1,
+  "sitemap.xml": 1,
+  "vitra-house/cielo-falso-e-iluminacion/index.html": 1,
+  "vitra-house/fachada-residencial-con-pvc-blanco/index.html": 1,
+  "vitra-house/index.html": 1,
+  "vitra-house/mampara-de-bano-en-vidrio/index.html": 1,
+  "vitra-house/proyecto-comercial-con-pvc-blanco/index.html": 1,
+  "vitra-house/proyecto-residencial-con-multiples-ventanas/index.html": 1,
+  "vitra-house/puerta-corrediza-de-vidrio-y-pvc/index.html": 1,
+  "vitra-house/puerta-interior-en-pvc-blanco/index.html": 1,
+  "vitra-house/puerta-pvc-color-madera/index.html": 1,
+  "vitra-house/ventana-abatible-en-pvc-oscuro/index.html": 1,
+  "vitra-house/ventana-color-madera/index.html": 1,
+  "vitra-house/ventana-de-esquina-con-pano-fijo/index.html": 1,
+  "vitra-house/ventana-decorativa-con-vidrio-reflectivo/index.html": 1,
+  "vitra-house/ventana-decorativa-de-gran-formato/index.html": 1,
+  "vitra-house/ventana-estrecha-en-pvc-oscuro/index.html": 1,
+  "vitra-house/ventana-horizontal-decorativa/index.html": 1,
+  "vitra-house/ventana-pvc-color-madera-con-arco/index.html": 1,
+  "vitra-house/ventana-vertical-con-vidrio-oscuro/index.html": 1,
+  "vitra-house/ventanal-de-esquina-en-pvc-blanco/index.html": 1,
+  "vitra-house/ventanal-decorativo-de-pvc-blanco/index.html": 1,
+  "vitra-house/ventanal-decorativo-en-pvc-blanco/index.html": 1,
+  "vitra-house/ventanas-pvc-blancas-en-fachada/index.html": 1,
+  "vitra-house/ventanas-verticales-en-pvc-blanco/index.html": 1
+ },
+ "paginas": {
+  "/": {
+   "hash": "97de72ed7937",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/": {
+   "hash": "fc68ec51b19c",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/puerta-principal-doble-hoja-cedro-120-cm-x-2-00/": {
+   "hash": "3f7aad245408",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/puerta-principal-gunstock/": {
+   "hash": "c7cd815b18d8",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/juego-de-comedor-8-silla/": {
+   "hash": "b1ff0e5f1281",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/mesa-de-comedor-6-sillas/": {
+   "hash": "374362c8bf8b",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/esquinera/": {
+   "hash": "9773c2181ea5",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/mueble-de-cocina-modelo-1/": {
+   "hash": "95c15b23519e",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/gabeta-esquina/": {
+   "hash": "bf83cb140f06",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/mueble-de-cocina-moderno-modelo-1/": {
+   "hash": "c9b5ae26fd62",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/mueble-de-cocina-moderno-modelo-2/": {
+   "hash": "8e3509000fe5",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/puerta-principal-modelo-1/": {
+   "hash": "20bb61c36719",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/escritorio/": {
+   "hash": "e41e62dd6a3c",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/cuadro-tallado/": {
+   "hash": "7ff6223286ea",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/alacena-mueble-de-cocina/": {
+   "hash": "fe49a5fd7cdb",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/mueble-de-cocina-moderno-modelo-3/": {
+   "hash": "828516a318f7",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/juego-de-comedor-modelo-1/": {
+   "hash": "294db28864f2",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/juego-de-comedor-modelo-2/": {
+   "hash": "6196f88baf87",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/mesa-para-sala-de-conferencias/": {
+   "hash": "a487fe9a4c76",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/juego-para-sala-de-conferencias/": {
+   "hash": "34c85f3bd24d",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/mueble-de-cocina-gris/": {
+   "hash": "814baafb773e",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/puerta-principal-modelo-2/": {
+   "hash": "e92628f1a49b",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-19/": {
+   "hash": "f4a3e447447b",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-20/": {
+   "hash": "4c0b419f33fa",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-21/": {
+   "hash": "13183c83c3ab",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-22/": {
+   "hash": "ac6f60d9f0a8",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-23/": {
+   "hash": "77fbcabb1deb",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-24/": {
+   "hash": "cce7e559372b",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/closet-modelo-1/": {
+   "hash": "1ccd90690ee3",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/puerta-principal-doble-hoja/": {
+   "hash": "6f27e450d672",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/mesa-de-centro-sala/": {
+   "hash": "b408604b1541",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/escritorio-moderno-modelo-1/": {
+   "hash": "6be3b2bbea98",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/escritorio-moderno-modelo-2/": {
+   "hash": "b8b4c556dfd8",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/closet-modelo-2/": {
+   "hash": "75af1f0fdb90",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/mueble-de-cocina-negro/": {
+   "hash": "8c2a53dc29de",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/mueble-de-cocina-modelo-2/": {
+   "hash": "39474c6ca61c",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/cama-caoba/": {
+   "hash": "76023c34dd76",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/casa-para-perro/": {
+   "hash": "9e9646502471",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-36/": {
+   "hash": "7263c3d358d9",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-37/": {
+   "hash": "1113643839db",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/escritorio-moderno-modelo-3/": {
+   "hash": "dcce7f55dfe9",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-39/": {
+   "hash": "fb8b7aac7352",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-40/": {
+   "hash": "946345b7340c",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-41/": {
+   "hash": "0c782d53d6aa",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-42/": {
+   "hash": "6db750787b40",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-43/": {
+   "hash": "cc39b15ebd00",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-44/": {
+   "hash": "fff69ba3b0b4",
+   "lastmod": "2026-12-07"
+  },
+  "/muebles-zacapa/pieza-45/": {
+   "hash": "34468bb20db4",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/": {
+   "hash": "06b34aa439a0",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventana-color-madera/": {
+   "hash": "9dd6dd320c8c",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/puerta-pvc-color-madera/": {
+   "hash": "a792702c9dfe",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/cielo-falso-e-iluminacion/": {
+   "hash": "bdbf4abee2af",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventanas-pvc-blancas-en-fachada/": {
+   "hash": "20c149581a36",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventanal-de-esquina-en-pvc-blanco/": {
+   "hash": "a38b3961af0f",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventana-de-esquina-con-pano-fijo/": {
+   "hash": "caf313e0ee9c",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventanas-verticales-en-pvc-blanco/": {
+   "hash": "a8cce1b6408a",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/mampara-de-bano-en-vidrio/": {
+   "hash": "4a859f1dc8fa",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventana-pvc-color-madera-con-arco/": {
+   "hash": "9ea1b687e43c",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/proyecto-comercial-con-pvc-blanco/": {
+   "hash": "2c6509f6d48f",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/puerta-corrediza-de-vidrio-y-pvc/": {
+   "hash": "f25c9d8aabda",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/fachada-residencial-con-pvc-blanco/": {
+   "hash": "d8ff1d2a0ce2",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventana-estrecha-en-pvc-oscuro/": {
+   "hash": "d3d2b4cc00e4",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventana-abatible-en-pvc-oscuro/": {
+   "hash": "1b43ae370592",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/puerta-interior-en-pvc-blanco/": {
+   "hash": "6a71c616ff2e",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventanal-decorativo-de-pvc-blanco/": {
+   "hash": "4006e343a609",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventana-decorativa-con-vidrio-reflectivo/": {
+   "hash": "a4c31b341c46",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/proyecto-residencial-con-multiples-ventanas/": {
+   "hash": "f92c7d9e9bd8",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventana-decorativa-de-gran-formato/": {
+   "hash": "48a0d480521b",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventanal-decorativo-en-pvc-blanco/": {
+   "hash": "9eb4c7ac2847",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventana-vertical-con-vidrio-oscuro/": {
+   "hash": "f89897b2c98f",
+   "lastmod": "2026-12-07"
+  },
+  "/vitra-house/ventana-horizontal-decorativa/": {
+   "hash": "1caa4f1a4743",
+   "lastmod": "2026-12-07"
+  },
+  "/farmacias-de-occidente/": {
+   "hash": "f929762a4d33",
+   "lastmod": "2026-12-07"
+  },
+  "/nosotros/": {
+   "hash": "c966063de52f",
+   "lastmod": "2026-12-07"
+  },
+  "/all-supplier-hn/": {
+   "hash": "8cf977707821",
+   "lastmod": "2026-12-07"
+  }
+ }
+}
